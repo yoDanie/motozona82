@@ -1,0 +1,68 @@
+---
+interface WorkItem {
+  src: string;
+  title: string;
+  tag: string;
+}
+
+interface Props {
+  works: WorkItem[];
+}
+
+const { works } = Astro.props;
+---
+
+{
+  works.length > 0 && (
+    <section class="section works-section vk-works-section" id="works">
+      <div class="section-head compact">
+        <p class="eyebrow">Наши работы</p>
+        <h2>Примеры работ с ремонтом, обслуживанием и чисткой</h2>
+      </div>
+
+      <div class="works-reels vk-reels" data-vk-works>
+        {works.map((work) => (
+          <article class="work-card">
+            <div class="work-preview vk-preview">
+              <iframe
+                src={`${work.src}&autoplay=0`}
+                title={work.title}
+                loading="lazy"
+                allow="encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;"
+                allowfullscreen
+              ></iframe>
+              <button
+                type="button"
+                class="work-preview-button"
+                data-vk-work-open
+                data-vk-work-src={work.src}
+                data-vk-work-title={work.title}
+                aria-label={`Смотреть видео: ${work.title}`}
+              >
+                <span class="work-play" aria-hidden="true">
+                  ▶
+                </span>
+              </button>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <dialog class="work-dialog vk-dialog" data-vk-work-dialog aria-label="Видео из раздела Наши работы">
+        <button type="button" class="work-dialog-close" data-vk-work-close aria-label="Закрыть видео">
+          ×
+        </button>
+        <div class="work-loader" data-vk-work-loader aria-live="polite" aria-label="Видео загружается">
+          <span aria-hidden="true"></span>
+        </div>
+        <iframe
+          data-vk-work-player
+          title="Видео VK работы MOTOZONA82"
+          allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;"
+          allowfullscreen
+        ></iframe>
+        <p data-vk-work-dialog-title></p>
+      </dialog>
+    </section>
+  )
+}

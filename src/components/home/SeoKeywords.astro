@@ -1,0 +1,13 @@
+---
+interface Props {
+  keywords: string[];
+}
+
+const { keywords } = Astro.props;
+---
+
+<section class="seo-section" aria-label="Поисковые запросы">
+  <div>
+    {keywords.map((keyword) => <span>{keyword}</span>)}
+  </div>
+</section>

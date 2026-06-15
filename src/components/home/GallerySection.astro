@@ -1,0 +1,74 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+  images: ImageMetadata[];
+}
+
+const { images } = Astro.props;
+---
+
+<section class="section gallery-section" id="gallery">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Галерея</p>
+      <h2>Мотоциклы, обслуживание и работы мастерской</h2>
+    </div>
+    <p>
+      Фото техники, с которой работает MOTOZONA82: ремонт мотоциклов,
+      обслуживание мототехники, тюнинг и подготовка байков в Ялте.
+    </p>
+  </div>
+  <div class="gallery" data-gallery>
+    <div class="gallery-toolbar" aria-label="Управление галереей">
+      <button type="button" class="gallery-button" data-gallery-prev aria-label="Предыдущее фото">
+        ←
+      </button>
+      <span data-gallery-counter>1 / {images.length}</span>
+      <button type="button" class="gallery-button" data-gallery-next aria-label="Следующее фото">
+        →
+      </button>
+    </div>
+
+    <div class="gallery-viewport" data-gallery-viewport tabindex="0" aria-label="Фото галереи">
+      {
+        images.map((image, index) => (
+          <figure class="gallery-slide" data-gallery-slide>
+            <Image
+              src={image}
+              format="webp"
+              widths={[420, 720, 960, 1280]}
+              sizes="(max-width: 760px) 100vw, 920px"
+              alt={`Фото мотосервиса MOTOZONA82 в Ялте ${index + 1}`}
+              loading={index === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+            />
+          </figure>
+        ))
+      }
+    </div>
+
+    <div class="gallery-thumbs" aria-label="Миниатюры галереи">
+      {
+        images.map((image, index) => (
+          <button
+            type="button"
+            class={index === 0 ? 'gallery-thumb is-active' : 'gallery-thumb'}
+            data-gallery-thumb={index}
+            aria-label={`Открыть фото ${index + 1}`}
+          >
+            <Image
+              src={image}
+              format="webp"
+              width={144}
+              height={96}
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+          </button>
+        ))
+      }
+    </div>
+  </div>
+</section>

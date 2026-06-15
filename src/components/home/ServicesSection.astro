@@ -1,0 +1,24 @@
+---
+interface Props {
+  services: string[];
+}
+
+const { services } = Astro.props;
+---
+
+<section class="section services-section" id="services">
+  <div class="section-head">
+    <p class="eyebrow">Что делаем</p>
+    <h2>Мотосервис в Ялте для ремонта, обслуживания и тюнинга мототехники</h2>
+  </div>
+  <div class="services-grid">
+    {
+      services.map((service, index) => (
+        <article class="service-card">
+          <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          <h3>{service}</h3>
+        </article>
+      ))
+    }
+  </div>
+</section>

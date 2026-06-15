@@ -1,0 +1,41 @@
+---
+import { Picture } from 'astro:assets';
+import heroImage from '../../assets/hero-workshop-yalta.png';
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <Picture
+    src={heroImage}
+    formats={['avif', 'webp']}
+    widths={[640, 960, 1280, 1600, 2200]}
+    sizes="100vw"
+    alt="Мотоцикл на обслуживании в профессиональной мастерской"
+    class="hero-image"
+    loading="eager"
+    decoding="async"
+  />
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="eyebrow">Мотосервис MOTOZONA82</p>
+    <h1 id="hero-title">Ремонт мотоциклов в Ялте</h1>
+    <p class="hero-lead">
+      Профессиональная мотомастерская для мотоциклов, скутеров и квадроциклов.
+      Обслуживание мототехники, диагностика, настройка двигателя, ремонт подвески,
+      тормозов, тюнинг для станта и подготовка техники к сезону.
+    </p>
+    <div class="hero-actions" aria-label="Быстрая связь">
+      <a class="button primary" href="tel:+79786505785">Позвонить</a>
+      <a class="button secondary" href="https://t.me/areimusic">Записаться в Telegram</a>
+    </div>
+    <dl class="hero-meta" aria-label="Ключевая информация">
+      <div>
+        <dt>Адрес</dt>
+        <dd>Ялта, ул. Клары Цеткин 19</dd>
+      </div>
+      <div>
+        <dt>Режим</dt>
+        <dd>ежедневно 10:00-20:00</dd>
+      </div>
+    </dl>
+  </div>
+</section>
